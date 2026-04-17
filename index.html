@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            border: 1px solid black;
+            box-shadow: 3px 3px 5px black;
+        }
+        img {
+            width: 200px;
+        }
+        #contenedor { 
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jugadores del Real Madrid</h1>
+    <div id="contenedor">
+
+    </div>
+    <script>
+       /* let jugadores = [ 
+            {
+                nombre:"Mbappe",
+                edad:28,
+                ficha:200000000,
+                foto: "mbappe.jpg",
+            },
+            {
+                nombre:"Valverde",
+                edad:26,
+                ficha:189072513,
+                foto: "valverde.jpg",
+            },
+            {
+                nombre:"Carvajal",
+                edad:34,
+                ficha:202351035,
+                foto: "carvajal.jpg",
+            },
+            {
+                nombre:"Vinicius",
+                edad:27,
+                ficha:192351035,
+                foto: "vinicius.jpg",
+            }
+        ] */
+             
+
+        fetch("jugadores.json")
+        .then(response => response.json())
+        .then(jugadores =>{ 
+            for (let i=0;i<jugadores.length;i++) {
+                let jugador=jugadores[i];
+                
+                let nuevaTarjeta=document.createElement("div");/*CREO LA CAJA*/
+                nuevaTarjeta.classList.add("tarjeta");
+
+                let tituloJugador=document.createElement("h1");/*CREO EL H1*/
+                tituloJugador.setAttribute("style","text-align:center;font-family:Arial")
+                tituloJugador.innerHTML=jugador.nombre;/*LE METO EL NOMBRE DEL JUGADOR EN EL H1*/
+                nuevaTarjeta.appendChild(tituloJugador); /*PONGO EL TITULO DENTRO DE LA CAJA, DE LA TARJETA*/
+                
+                let tituloEdad=document.createElement("h2");
+                tituloEdad.innerHTML="Edad: " + jugador.edad;
+                nuevaTarjeta.appendChild(tituloEdad);
+                //ahora añado la ficha
+                let tituloFicha=document.createElement("h3");
+                tituloFicha.innerHTML="Ficha: " + jugador.ficha;
+                nuevaTarjeta.appendChild(tituloFicha);
+                //ahora añado la foto
+                let nuevaFoto=document.createElement("img");
+                nuevaFoto.src=jugador.foto;
+                nuevaTarjeta.appendChild(nuevaFoto);
+
+                //finalmente añado la tarjeta al contenedor
+                document.getElementById("contenedor").appendChild(nuevaTarjeta);/*DENTRO DEL CONTENEDOR PONGO LA NUEVA TARJETA*/
+
+            }
+        });
+
+            
+       
+    </script>
+</body>
+</html>
